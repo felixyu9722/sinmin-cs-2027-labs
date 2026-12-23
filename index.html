@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>电脑资讯社 2027 · 实作课程总览与互动门户 | Learn · Build · Ship</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-800: #1e293b;
+      --teal-950: #06282a;
+      --teal-900: #0f3d3e;
+      --teal-700: #0f766e;
+      --teal-600: #0d9488;
+      --teal-50: #f0fdfa;
+      --blue: #2563eb;
+      --blue-50: #eff6ff;
+      --amber: #d97706;
+      --amber-50: #fffbeb;
+      --red: #dc2626;
+      --red-50: #fef2f2;
+      --green: #059669;
+      --green-50: #ecfdf5;
+      --violet: #7c3aed;
+      --violet-50: #f5f3ff;
+      --text: #1e293b;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #e2e8f0;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at top right, #dbeafe 0%, #f1f5f9 44%, #f8fafc 100%);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+      min-height: 100vh;
+    }
+
+    /* ==================== HERO ==================== */
+    .hero {
+      background: linear-gradient(135deg, #062426 0%, #0f3d3e 48%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 46px 24px 38px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 5px solid #f59e0b;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .h-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px;
+      border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); color: #ccfbf1;
+    }
+    .h-pill.gold { background: rgba(245,158,11,0.24); border-color: rgba(252,211,77,0.5); color: #fde68a; }
+
+    .hero h1 {
+      font-size: clamp(27px, 3.8vw, 44px);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+    .hero-sub {
+      font-size: 16.5px;
+      color: #e0f2fe;
+      max-width: 820px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 880px;
+    }
+    @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-box {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 12px 15px;
+    }
+    .kpi-num { font-size: 24px; font-weight: 900; color: #fde68a; line-height: 1.1; }
+    .kpi-lbl { font-size: 12.2px; color: #ccfbf1; margin-top: 2px; font-weight: 600; }
+
+    /* ==================== STICKY FILTER BAR ==================== */
+    .filter-bar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    .filter-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 11px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .f-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .f-btn:hover { background: var(--teal-50); color: var(--teal-900); border-color: var(--teal-600); }
+    .f-btn.active { background: var(--teal-900); color: #ffffff; border-color: var(--teal-900); }
+
+    .search-box {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      min-width: 210px;
+      color: var(--navy);
+    }
+    .search-box:focus { border-color: var(--teal-600); box-shadow: 0 0 0 3px rgba(13,148,136,0.14); }
+
+    /* ==================== MAIN CONTAINER ==================== */
+    .container {
+      max-width: 1220px;
+      margin: 26px auto 60px;
+      padding: 0 24px;
+    }
+
+    .cat-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .cat-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--subtle);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12.8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .cat-btn:hover { color: var(--teal-900); background: #e2e8f0; }
+    .cat-btn.active { color: var(--blue); background: var(--blue-50); border-color: #bfdbfe; }
+    .count-hint { font-size: 13px; color: var(--subtle); font-weight: 700; }
+
+    /* ==================== LAB CARDS GRID ==================== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+    @media (max-width: 1020px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .cards-grid { grid-template-columns: 1fr; } }
+
+    .lab-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .lab-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
+      border-color: #0d9488;
+    }
+    .lab-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 4px;
+    }
+    .lab-card.lv-green::before { background: linear-gradient(90deg, #10b981, #0d9488); }
+    .lab-card.lv-yellow::before { background: linear-gradient(90deg, #f59e0b, #ea580c); }
+    .lab-card.lv-red::before { background: linear-gradient(90deg, #ef4444, #be123c); }
+    .lab-card.lv-tool::before { background: linear-gradient(90deg, #2563eb, #7c3aed); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .card-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: #f1f5f9; font-size: 23px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .lv-badge {
+      font-size: 11.2px; font-weight: 800; padding: 2.5px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .b-green { background: var(--green-50); color: #065f46; border: 1px solid #6ee7b7; }
+    .b-yellow { background: var(--amber-50); color: #92400e; border: 1px solid #fcd34d; }
+    .b-red { background: var(--red-50); color: #991b1b; border: 1px solid #fca5a5; }
+    .b-tool { background: var(--violet-50); color: #5b21b6; border: 1px solid #c4b5fd; }
+    .ord-tag { font-size: 11px; font-weight: 800; color: var(--subtle); font-family: "Consolas", monospace; }
+
+    .card-title { font-size: 16.5px; font-weight: 800; color: var(--navy); line-height: 1.35; }
+    .card-desc { font-size: 13.4px; color: var(--muted); line-height: 1.55; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .skill-tag {
+      font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9;
+      padding: 2px 8px; border-radius: 6px;
+    }
+    .card-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 10px; border-top: 1px solid #f1f5f9;
+      font-size: 12.6px; font-weight: 800; color: var(--teal-700);
+    }
+
+    /* ==================== LIVE TOOLS SHOWCASE ==================== */
+    .live-section {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+    .live-head { margin-bottom: 16px; }
+    .live-head h2 { font-size: 20px; font-weight: 800; color: var(--navy); }
+    .live-head p { font-size: 13.6px; color: var(--muted); }
+
+    .live-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .live-card {
+      text-decoration: none;
+      color: inherit;
+      background: linear-gradient(160deg, #f8fafc 0%, #f0fdfa 100%);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 13px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .live-card:hover { transform: translateY(-3px); border-color: #0d9488; }
+    .live-card .lc-emoji { font-size: 24px; }
+    .live-card h4 { font-size: 14.5px; font-weight: 800; color: var(--navy); }
+    .live-card p { font-size: 12.4px; color: var(--muted); flex: 1; }
+    .live-card .lc-go { font-size: 12px; font-weight: 800; color: var(--blue); }
+
+    /* ==================== DETAIL MODAL ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.2s ease;
+    }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+    .modal-hero {
+      background: linear-gradient(135deg, #072b2d 0%, #0f3d3e 60%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 22px 26px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #ffffff;
+      width: 34px; height: 34px;
+      border-radius: 999px;
+      font-size: 16px; font-weight: 800;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: rgba(255,255,255,0.3); }
+    .modal-hero h2 { font-size: 21px; font-weight: 900; line-height: 1.3; margin-top: 8px; padding-right: 36px; }
+
+    .modal-body { padding: 22px 26px 26px; display: flex; flex-direction: column; gap: 16px; }
+    .m-block {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+    }
+    .m-block h4 { font-size: 13px; font-weight: 800; color: var(--teal-700); margin-bottom: 5px; letter-spacing: 0.3px; }
+    .m-block p { font-size: 14px; color: var(--text); }
+
+    .m-steps { list-style: none; display: flex; flex-direction: column; gap: 7px; padding: 0; }
+    .m-steps li {
+      display: flex; align-items: flex-start; gap: 9px; font-size: 13.8px; color: var(--text);
+    }
+    .m-num {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 6px;
+      background: var(--teal-900); color: #ffffff;
+      font-size: 11.5px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
+    }
+
+    .modal-actions {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-top: 6px;
+    }
+    .btn-notion {
+      flex: 1;
+      min-width: 240px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg, #0d9488, #2563eb);
+      color: #ffffff; text-decoration: none;
+      padding: 12px 20px; border-radius: 11px;
+      font-size: 14.5px; font-weight: 800;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    }
+    .btn-notion:hover { filter: brightness(1.07); }
+    .btn-sec {
+      padding: 12px 18px; border-radius: 11px;
+      border: 1.5px solid #cbd5e1; background: #ffffff;
+      color: var(--muted); font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--subtle);
+      padding: 18px 24px 42px;
+    }
+    footer a { color: var(--teal-700); text-decoration: none; font-weight: 700; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<!-- ==================== HERO ==================== -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="pill-row">
+      <span class="h-pill">🇲🇾 亚罗士打新民独中 · 电脑资讯社</span>
+      <span class="h-pill gold">⚡ 2027 Tech Hub · Learn · Build · Ship</span>
+    </div>
+    <h1>2027 实作课程总览与互动门户</h1>
+    <p class="hero-sub">
+      这里是面向学生、老师与校方的<strong>课程橱窗与快速导览</strong>——点击任意卡片即可查看每堂课的成品目标、四步路线与所需工具，并一键直达 <strong>Notion 完整教案与提示词后台</strong>。
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="kpi-num">12 门</div><div class="kpi-lbl">动手实作课程（零基础→全栈）</div></div>
+      <div class="kpi-box"><div class="kpi-num">17 款</div><div class="kpi-lbl">Windows 轻量绿色神器百宝箱</div></div>
+      <div class="kpi-box"><div class="kpi-num">5 个</div><div class="kpi-lbl">已上线 2027 互动网页与教具</div></div>
+      <div class="kpi-box"><div class="kpi-num">0 门槛</div><div class="kpi-lbl">双轨设计 · 人人能做出真作品</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== STICKY FILTER BAR ==================== -->
+<nav class="filter-bar">
+  <div class="filter-inner">
+    <div class="pill-group" id="level-filters">
+      <button class="f-btn active" onclick="setLevel('all', this)">全部 (13)</button>
+      <button class="f-btn" onclick="setLevel('green', this)">🟢 零基础入门 (7)</button>
+      <button class="f-btn" onclick="setLevel('yellow', this)">🟡 实战进阶 (4)</button>
+      <button class="f-btn" onclick="setLevel('red', this)">🔴 综合挑战 (1)</button>
+      <button class="f-btn" onclick="setLevel('tool', this)">🧰 软件清单 (1)</button>
+    </div>
+    <input type="text" class="search-box" id="search-input" placeholder="🔎 搜索课程、工具或技能..." oninput="renderCards()" />
+  </div>
+</nav>
+
+<main class="container">
+  <div class="cat-strip">
+    <div class="pill-group" id="cat-filters">
+      <button class="cat-btn active" onclick="setCat('all', this)">全部主题</button>
+      <button class="cat-btn" onclick="setCat('AI 应用', this)">🤖 AI 应用</button>
+      <button class="cat-btn" onclick="setCat('网页与编程', this)">💻 网页与编程</button>
+      <button class="cat-btn" onclick="setCat('系统与硬件', this)">🖥️ 系统与硬件</button>
+      <button class="cat-btn" onclick="setCat('自动化', this)">⚙️ 自动化</button>
+    </div>
+    <div class="count-hint" id="result-count">显示 13 项课程与资源</div>
+  </div>
+
+  <!-- LAB CARDS -->
+  <section class="cards-grid" id="cards-grid"></section>
+
+  <!-- LIVE INTERACTIVE WEB APPS -->
+  <section class="live-section">
+    <div class="live-head">
+      <h2>🚀 2027 已上线互动网页与教具专区（GitHub Pages 全球直达）</h2>
+      <p>无需安装任何软件，电脑室大屏、学生手机或对外展示都能秒开使用：</p>
+    </div>
+    <div class="live-grid">
+      <a class="live-card" href="https://felixyu9722.github.io/sinmin-digital-literacy-2027/" target="_blank" rel="noopener">
+        <div class="lc-emoji">🧭</div>
+        <h4>2027 数字素养必修课</h4>
+        <p>含时间滑块、6 大翻转卡、4 款大马校园小游戏、自动寄 Gmail 副本及 PDF 证书。</p>
+        <div class="lc-go">立即进入课堂 ↗</div>
+      </a>
+      <a class="live-card" href="https://felixyu9722.github.io/malaysia-school-ai-handbook-2027/" target="_blank" rel="noopener">
+        <div class="lc-emoji">🇲🇾</div>
+        <h4>马来西亚中学 AI 完整手册</h4>
+        <p>依据 SPI KPM Bil. 2 Tahun 2026，师生双轨规范、提示词库、抗代写五法与家长指南。</p>
+        <div class="lc-go">打开线上手册 ↗</div>
+      </a>
+      <a class="live-card" href="https://felixyu9722.github.io/malaysia-school-ai-handbook-2027/poster.html" target="_blank" rel="noopener">
+        <div class="lc-emoji">🚦</div>
+        <h4>校园 AI 红绿灯 A4 海报</h4>
+        <p>单页高颜值教室/电脑室墙贴，红黄绿三色规范 + 思问辨改述五步法一键打印。</p>
+        <div class="lc-go">预览并打印 ↗</div>
+      </a>
+      <a class="live-card" href="https://felixyu9722.github.io/sinmin-cs-2027-icebreaker/" target="_blank" rel="noopener">
+        <div class="lc-emoji">🎉</div>
+        <h4>2027 迎新极客破冰大作战</h4>
+        <p>Ω / Δ 分队指引 + 传炸弹快答、极客盲盒、快捷键抢答、常识闯关与华丽烟火。</p>
+        <div class="lc-go">开启破冰游戏 ↗</div>
+      </a>
+      <a class="live-card" href="https://felixyu9722.github.io/sinmin-cs-2027-orbital-clock/" target="_blank" rel="noopener">
+        <div class="lc-emoji">🕒</div>
+        <h4>2027 多彩旋转星环时钟</h4>
+        <p>彩色同心圆日期时钟 + 一键切换高级数字时钟，专为 Notion 教学总站定制。</p>
+        <div class="lc-go">查看时钟挂件 ↗</div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== DETAIL MODAL ==================== -->
+<div class="modal-backdrop" id="modal-backdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box">
+    <div class="modal-hero">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="m-badges"></div>
+      <h2 id="m-title"></h2>
+    </div>
+    <div class="modal-body">
+      <div class="m-block">
+        <h4>🏆 学完你会做出什么成品？</h4>
+        <p id="m-outcome"></p>
+      </div>
+      <div class="m-block">
+        <h4>🛠️ 所需工具与环境</h4>
+        <p id="m-tools"></p>
+      </div>
+      <div class="m-block">
+        <h4>🗺️ 极简四步通关路线</h4>
+        <ol class="m-steps" id="m-steps"></ol>
+      </div>
+      <div class="tag-row" id="m-tags"></div>
+      <div class="modal-actions">
+        <a class="btn-notion" id="m-notion-link" href="#" target="_blank" rel="noopener">📘 打开 Notion 完整教案与提示词 ↗</a>
+        <button class="btn-sec" onclick="closeModal()">关闭预览</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>亚罗士打新民独中 · 电脑资讯社 2027 实作课程门户</strong> ｜ 指导与整理：YU SIR<br>
+  <a href="https://github.com/felixyu9722" target="_blank" rel="noopener">GitHub: github.com/felixyu9722</a>
+  <span style="margin:0 8px; color:#cbd5e1;">|</span>
+  <a href="https://app.notion.com/p/2f3138c5b39880d38c56e7a773b47c62" target="_blank" rel="noopener">Notion 社团中枢 Tech Hub</a>
+</footer>
+
+<script>
+const LABS = [
+  {
+    id: 1, order: '01', level: 'green', levelText: '🟢 零基础入门', cat: 'AI 应用', icon: '💬',
+    title: '初中生 AI 沟通实战：一针见血掌握 Gemini & NotebookLM',
+    short: '1 分钟看穿 AI 对话机制，掌握反问索取提示词、拍图引导解题、三语作文诊所与 PDF 精读。',
+    outcome: '一套能立刻用在日常课业与复习里的「个人专属 AI 提问公式库」，以及 1 份用 NotebookLM 生成的课本复习音频/测验。',
+    tools: '全浏览器零安装：Google Gemini 免费版 + Google NotebookLM + 任意课本/讲义 PDF',
+    steps: [
+      '1 分钟看穿 AI 本质（文字接龙、幻觉、上下文窗口），不再盲信胡编答案。',
+      '学会「反问 AI 索取提示词」——让 AI 先问你 3 个问题再动手。',
+      '实操拍图苏格拉底引导解题 + 华/国/英三语作文只批改不代写。',
+      '上传课本章节 PDF 进 NotebookLM，生成零超纲重点摘要与互动播客。'
+    ],
+    tags: ['Prompt 技巧', 'Gemini', 'NotebookLM', '课业提效'],
+    url: 'https://app.notion.com/p/432138c5b3988124b1afd7d486a1ef21'
+  },
+  {
+    id: 2, order: '02', level: 'green', levelText: '🟢 零基础入门', cat: 'AI 应用', icon: '🛡️',
+    title: '大马 AI 时代防骗与数码安全实战：Deepfake 鉴真与防骗图卡',
+    short: '拆解大马假 APK、AI 换脸借钱与 8 大钓鱼套路，实操 VirusTotal 验毒并制作家庭防骗图卡。',
+    outcome: '亲手设计 1 张《给爸妈看的 1 分钟防骗图卡》发进家庭群，以及制定 1 个专属「家庭防骗暗号」。',
+    tools: '全浏览器零安装：VirusTotal、Google Gemini、Canva 免费版',
+    steps: [
+      '拆解马来西亚 4 大高发骗局与 20 页 Phishing 防钓鱼精华汉化速查。',
+      '30 秒揪出高仿域名，实操 VirusTotal 在线查链接与文件安全。',
+      '认识 AI 换脸/克隆声音破绽，完成个人账号强密码 + 2FA 双重验证加固。',
+      '用 Gemini 提炼 3 条防骗口诀 + Canva 排版出长辈秒懂的防骗图卡。'
+    ],
+    tags: ['防钓鱼', 'Deepfake', 'VirusTotal', '2FA 安全'],
+    url: 'https://app.notion.com/p/432138c5b39881f6a1b9ef490e785b43'
+  },
+  {
+    id: 3, order: '03', level: 'green', levelText: '🟢 零基础入门', cat: 'AI 应用', icon: '🎨',
+    title: 'AI 视觉与多媒体实战：用 Gemini + Canva 打造校园活动视觉包',
+    short: '双轨零安装设计：4 块积木公式无字生图 + Canva 排版铁律，做出海报与动态宣传短片。',
+    outcome: '1 套高颜值「2027 校园活动视觉包」（含主题海报 + 社交媒体宣传图 / 动效短视频）。',
+    tools: '全浏览器零安装：Google Gemini + Canva 免费版（零软件安装压力）',
+    steps: [
+      '掌握「4 块积木公式」提示词（主体 + 场景 + 风格 + 无字留白），生成干净底图。',
+      '避开 AI 中文乱码坑：把底图拖进 Canva，套用 4 条傻瓜排版铁律。',
+      '零基础轨完成清晰活动海报；进阶轨挑战光影控制与景深文字设计。',
+      '导出高清成品并上传至社团成果展互相点评。'
+    ],
+    tags: ['AI 生图', 'Canva', '视觉排版', '双轨课程'],
+    url: 'https://app.notion.com/p/431138c5b398813a8041c168661ca5f5'
+  },
+  {
+    id: 4, order: '04', level: 'green', levelText: '🟢 零基础入门', cat: '系统与硬件', icon: '🖥️',
+    title: 'RM 3,000 电脑整机避坑与选购挑战赛（大马真实行情）',
+    short: '零硬件成本！认全含屏幕 8 大硬件与 4 大暗坑，让 Gemini 化身「大马毒舌装机佬」打分点评。',
+    outcome: '1 份真实可落地的《RM 3,000 含屏幕整套电脑采购评估报告》，以后自己买电脑绝不被坑！',
+    tools: '浏览器查阅大马 Shopee Mall / 认证电脑店报价 + Google Gemini',
+    steps: [
+      '白话认全含显示器在内的 8 大核心硬件参数与二手翻新 4 大常见暗坑。',
+      '在 RM 3,000（±10%）真实预算内，挑选一套含屏幕的完整 Desktop 整机。',
+      '把配置清单丢给化身「大马毒舌装机佬」的 Gemini 犀利点评打分。',
+      '根据 AI 建议优化配单，输出最终采购评估报告提交给老师。'
+    ],
+    tags: ['硬件科普', '大马行情', '避坑评估', 'Gemini 角色扮演'],
+    url: 'https://app.notion.com/p/431138c5b398810b91d9ccaad656919e'
+  },
+  {
+    id: 5, order: '05', level: 'green', levelText: '🟢 零基础入门', cat: '系统与硬件', icon: '⌨️',
+    title: '命令行闯关指南：30 秒变身黑客（CMD & PowerShell 趣味入门）',
+    short: '零压力闯关式学会 CMD 与 PowerShell 基础，玩转数字雨、猜数字与文件整理小项目。',
+    outcome: '亲手跑通 5 个高频系统指令、1 个炫酷「黑客数字雨」小脚本，打下后续系统工具箱基础。',
+    tools: 'Windows 11 自带终端（CMD / PowerShell）+ Google Gemini',
+    steps: [
+      '趣味破冰：30 秒澄清 CMD 与 PowerShell（不是 Power Cell！）的区别。',
+      '闯关解锁 5 个最实用日常指令，感受命令行高效魅力。',
+      '运行黑客数字雨、终端猜数字与一键文件分类小项目。',
+      '用 Gemini 魔改出属于你自己的颜色、欢迎语和交互彩蛋。'
+    ],
+    tags: ['CMD', 'PowerShell', '系统基础', '趣味闯关'],
+    url: 'https://app.notion.com/p/431138c5b398819aaabddf8923f09a3d'
+  },
+  {
+    id: 6, order: '06', level: 'green', levelText: '🟢 零基础入门', cat: '系统与硬件', icon: '🌍',
+    title: 'DOS / CMD 命令提示符图解与彩蛋实战（零基础入门）',
+    short: '1 分钟敲出 3D 旋转地球、彩虹鹦鹉与亚罗士打实时天气，再玩转 10 大经典目录命令。',
+    outcome: '在桌面亲手搭建「个人命令行秘密基地」，学会像老极客一样管理文件夹与查网络状态。',
+    tools: 'Windows 自带 CMD 命令提示符（内嵌高清结构图解与白话拆解）',
+    steps: [
+      '看懂高清 CMD 结构信息图：盘符、路径、用户与提示符。',
+      '1 分钟惊艳彩蛋：敲出 3D 旋转地球、彩虹鹦鹉与本地实时天气！',
+      '完成「5 步桌面建秘密基地」任务，亲手建文件夹、改名、查看与清理。',
+      '掌握 10 大经典命令速查，零压力迈出系统操控第一步。'
+    ],
+    tags: ['CMD 图解', '终端彩蛋', '文件管理', '零基础'],
+    url: 'https://app.notion.com/p/436138c5b39881c1bb06ca57ffe0c171'
+  },
+  {
+    id: 7, order: '07', level: 'green', levelText: '🟢 零基础入门', cat: '网页与编程', icon: '🐍',
+    title: 'Python 零基础趣味实作：免安装网页版 + Gemini 打造互动小游戏',
+    short: '打开 Programiz 网页即写即跑！做出迷你计算器与 1–100 猜数字，再用 Gemini 魔改难度与吐槽。',
+    outcome: '2 个真正可玩的 Python 互动程序（计算器 + 专属魔改版猜数字小游戏）及代码合影成果。',
+    tools: '免安装免登录浏览器工具：Programiz Online Python / Trinket + Gemini',
+    steps: [
+      '5 分钟热身：运行互动自我介绍名片，秒懂 input()、变量与 print()。',
+      '成品 ①：做出带“防除以 0 保护”的迷你四则运算计算器。',
+      '成品 ②：做出 1–100 终极猜数字大作战（随机数 + while 循环 + 计次）。',
+      '用 Gemini 给游戏加上难度选择、毒舌搞笑吐槽与“再来一局”外挂！'
+    ],
+    tags: ['Python', '网页免安装', '小游戏', 'Gemini 魔改'],
+    url: 'https://app.notion.com/p/437138c5b398817fb693d255d227972b'
+  },
+  {
+    id: 8, order: '08', level: 'yellow', levelText: '🟡 实战进阶', cat: '网页与编程', icon: '🌐',
+    title: '个人数码名片与升学作品集上线实战（Gemini + Git + GitHub Pages）',
+    short: '设计高颜值个人主页，亲手用 Git 四步舞部署到全球互联网，生成专属永久网址与二维码。',
+    outcome: '1 个真正上线全球可访问的个人作品集网站（`https://用户名.github.io`）及专属二维码，升学履历直接可用！',
+    tools: 'Google Gemini + Git + GitHub 免费账号（附 16 页中文 GitHub 速查卡）',
+    steps: [
+      '5 分钟理解「游戏本地存档 (Git) vs 云端橱窗 (GitHub)」并新建仓库。',
+      '套用 2 套 Gemini 提示词生成响应式单文件个人名片网页。',
+      '亲手完成 Git 四步舞：clone → add → commit → push 一键上线！',
+      '二次迭代新增社团作品区、生成二维码，做好公用机房安全登出。'
+    ],
+    tags: ['HTML/CSS', 'Git', 'GitHub Pages', '升学作品集'],
+    url: 'https://app.notion.com/p/431138c5b398816e8ff8c9f5af2397e7'
+  },
+  {
+    id: 9, order: '09', level: 'yellow', levelText: '🟡 实战进阶', cat: '自动化', icon: '📝',
+    title: 'Google Form 与 AI 自动化 Apps Script 实战：打造《智能活动报名表》',
+    short: '零代码建表 + 指挥 Gemini 写出并迭代 Apps Script，自动发确认信、PDF 入场券与满额关表。',
+    outcome: '1 套真正能用于社团招新/校园活动的自动化报名系统（含 Gmail 自动确认信或 PDF 电子入场券）。',
+    tools: 'Google Form + Google Sheets + Apps Script + Google Gemini（含参考代码折叠）',
+    steps: [
+      '第一阶（零代码）：建好报名表，理解 Form（前台）⇄ Sheets（后台数据库）。',
+      '第二阶：复制表头给 Gemini 生成 onFormSubmit(e) 自动发确认信脚本。',
+      '绑定「提交表单时」触发器，与隔壁同学互扫测试 3 秒收信！',
+      '第三阶 3 选 1 升级：PDF 电子入场券 / 满额自动关表 / 干部实时通知。'
+    ],
+    tags: ['Google Form', 'Apps Script', '自动化', 'AI 写脚本'],
+    url: 'https://app.notion.com/p/43f138c5b398811e840fffda102a50d0'
+  },
+  {
+    id: 10, order: '10', level: 'yellow', levelText: '🟡 实战进阶', cat: '系统与硬件', icon: '🛠️',
+    title: 'AI 驱动系统实作：用 Gemini 打造 Windows 11 全能维护与装机工具箱',
+    short: '零手写代码负担，通过 5 阶段 Gemini 迭代，亲手打造可双击运行的 GUI 系统维护与装机工具箱。',
+    outcome: '1 套带自定义美观界面的 Windows 11 一键维护与装机工具箱（`.ps1 + .bat`，含可选 `.exe` 打包）。',
+    tools: 'Windows 11 + PowerShell + Google Gemini（无需深度编程基础）',
+    steps: [
+      '看懂核心维护功能清单与每个工具的真实作用，避免盲目运行脚本。',
+      '按 5 个阶段循序渐进用 Gemini 提示词补齐系统清理、网络修复与装机模块。',
+      '升级图形界面 UI/UX 配色与自主风格，让工具好看又好用。',
+      '生成双击启动文件并完成实机安全测试（附老师参考 `ps2exe` 打包说明）。'
+    ],
+    tags: ['Windows 11', 'PowerShell GUI', '系统维护', 'AI 辅助开发'],
+    url: 'https://app.notion.com/p/431138c5b39881b7a9dfc5c1294a7fc4'
+  },
+  {
+    id: 11, order: '11', level: 'yellow', levelText: '🟡 实战进阶', cat: '系统与硬件', icon: '💿',
+    title: 'Windows 11 开机 USB 安装盘制作实作（官方 ISO + Rufus）',
+    short: '从微软官网下载正版系统镜像，用开源神器 Rufus 制作启动盘，彻底搞懂 BIOS / UEFI / GPT / MBR。',
+    outcome: '1 支随时可用于重装与急救电脑的官方正版 Windows 11 开机安装 U 盘。',
+    tools: '8GB+ U 盘 + 微软官方 ISO + 开源工具 Rufus',
+    steps: [
+      '认准微软官方通道下载正版 Windows 11 ISO，远离捆绑木马镜像。',
+      '用白话彻底分清 BIOS / Boot / UEFI / GPT / MBR 五大装机核心词。',
+      '使用开源无广告神器 Rufus 正确配置并写入开机启动 U 盘。',
+      '实测进入 Boot Menu 启动菜单验证安装盘可正常引导。'
+    ],
+    tags: ['Windows 11', 'Rufus', 'UEFI/GPT', '装机急救'],
+    url: 'https://app.notion.com/p/435138c5b3988147bddec12adca106bf'
+  },
+  {
+    id: 12, order: '12', level: 'red', levelText: '🔴 综合挑战', cat: '自动化', icon: '📊',
+    title: '全栈项目实作：打造「联课点名与会费管理系统」',
+    short: '2027 压轴全栈项目！Gemini + Google Sheets 数据库 + Apps Script + 手机网页（带干部 PIN 码防篡改）。',
+    outcome: '1 套零服务器成本、真正可用于社团每次联课现场的点名与会费（RM）留档管理系统。',
+    tools: 'Google Sheets 云端数据库 + Apps Script + 手机自适应网页 + Gemini',
+    steps: [
+      '设计社团会员、出席日期与每月 RM 会费留档的数据表结构。',
+      '用 Gemini 打造带干部 PIN 码保护（如 `SINMIN2027`）的手机操作前台。',
+      '编写 Apps Script 接口，打通网页勾选与云端表格实时双向读写。',
+      '全班模拟联课现场实测点名、收会费统计与防误删校验。'
+    ],
+    tags: ['全栈项目', 'Google Sheets', 'Apps Script', '社团落地'],
+    url: 'https://app.notion.com/p/431138c5b398817a8712e2df2656372c'
+  },
+  {
+    id: 13, order: '百科', level: 'tool', levelText: '🧰 软件清单', cat: '系统与硬件', icon: '📦',
+    title: 'Windows 11 轻量绿色神器百宝箱（17 款免安装 / 零广告精选）',
+    short: '纯工具百科收藏：精选 17 款类似 WizTree、Geek Uninstaller 的小巧免费神器，附官网与 winget 指令。',
+    outcome: '一份受用终身的「干净电脑工具清单」，告别流氓弹窗全家桶软件。',
+    tools: 'Windows 11（含 `winget` 一键安全安装命令与官方下载直达链接）',
+    steps: [
+      '磁盘空间秒扫与彻底卸载：WizTree（首位推荐）、Geek Uninstaller 等。',
+      '硬件验机、温度监控与启动 U 盘维护神器分类速查。',
+      '日常效率、截图、文件秒搜与轻量压缩解包工具精选。',
+      '附官方安全来源与 `winget` 命令行安装指南，装机零广告。'
+    ],
+    tags: ['工具百科', '免安装', '零广告', 'winget'],
+    url: 'https://app.notion.com/p/435138c5b3988187853df5dc60958a87'
+  }
+];
+
+let curLevel = 'all';
+let curCat = 'all';
+
+function setLevel(lv, btn) {
+  curLevel = lv;
+  document.querySelectorAll('#level-filters .f-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards();
+}
+
+function setCat(cat, btn) {
+  curCat = cat;
+  document.querySelectorAll('#cat-filters .cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards();
+}
+
+function renderCards() {
+  const kw = document.getElementById('search-input').value.trim().toLowerCase();
+  const filtered = LABS.filter(item => {
+    const okLv = curLevel === 'all' || item.level === curLevel;
+    const okCat = curCat === 'all' || item.cat === curCat;
+    const hay = (item.title + item.short + item.outcome + item.tags.join(' ') + item.cat).toLowerCase();
+    const okKw = !kw || hay.includes(kw);
+    return okLv && okCat && okKw;
+  });
+
+  document.getElementById('result-count').textContent = `显示 ${filtered.length} 项课程与资源`;
+
+  const badgeCls = { green: 'b-green', yellow: 'b-yellow', red: 'b-red', tool: 'b-tool' };
+  const grid = document.getElementById('cards-grid');
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:48px 20px; color:#64748b; background:#fff; border-radius:16px; border:1px dashed #cbd5e1;">没有找到匹配的实作课程，试试换个关键词或清空筛选吧！</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(item => `
+    <article class="lab-card lv-${item.level}" onclick="openModal(${item.id})">
+      <div>
+        <div class="card-top">
+          <div class="card-icon">${item.icon}</div>
+          <div class="badge-stack">
+            <span class="lv-badge ${badgeCls[item.level]}">${item.levelText}</span>
+            <span class="ord-tag">LAB ${item.order} · ${item.cat}</span>
+          </div>
+        </div>
+        <h3 class="card-title" style="margin-top:12px;">${item.title}</h3>
+        <p class="card-desc" style="margin-top:6px;">${item.short}</p>
+      </div>
+      <div>
+        <div class="tag-row" style="margin-bottom:10px;">
+          ${item.tags.map(t => `<span class="skill-tag">${t}</span>`).join('')}
+        </div>
+        <div class="card-foot">
+          <span>查看解析与四步路线</span>
+          <span>详情 →</span>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function openModal(id) {
+  const item = LABS.find(x => x.id === id);
+  if (!item) return;
+  const badgeCls = { green: 'b-green', yellow: 'b-yellow', red: 'b-red', tool: 'b-tool' };
+  document.getElementById('m-badges').innerHTML = `
+    <span class="lv-badge ${badgeCls[item.level]}">${item.levelText}</span>
+    <span class="h-pill" style="margin-left:6px; font-size:11px;">${item.cat}</span>
+  `;
+  document.getElementById('m-title').textContent = `${item.icon} ${item.title}`;
+  document.getElementById('m-outcome').textContent = item.outcome;
+  document.getElementById('m-tools').textContent = item.tools;
+  document.getElementById('m-steps').innerHTML = item.steps.map((s, i) => `
+    <li><span class="m-num">${i + 1}</span><span>${s}</span></li>
+  `).join('');
+  document.getElementById('m-tags').innerHTML = item.tags.map(t => `<span class="skill-tag"># ${t}</span>`).join('');
+  document.getElementById('m-notion-link').href = item.url;
+  document.getElementById('modal-backdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-backdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+renderCards();
+</script>
+</body>
+</html>
