@@ -1,525 +1,761 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="zh-Hans" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>电脑资讯社 2027 · 实作课程总览与互动门户 | Learn · Build · Ship</title>
+  <title>SINMIN CS 2027 · 实作课程总览与互动门户 | Learn · Build · Ship</title>
   <style>
-    :root {
-      --navy: #0f172a;
-      --navy-800: #1e293b;
-      --teal-950: #06282a;
-      --teal-900: #0f3d3e;
-      --teal-700: #0f766e;
-      --teal-600: #0d9488;
-      --teal-50: #f0fdfa;
-      --blue: #2563eb;
-      --blue-50: #eff6ff;
-      --amber: #d97706;
-      --amber-50: #fffbeb;
-      --red: #dc2626;
-      --red-50: #fef2f2;
-      --green: #059669;
-      --green-50: #ecfdf5;
-      --violet: #7c3aed;
-      --violet-50: #f5f3ff;
-      --text: #1e293b;
-      --muted: #475569;
-      --subtle: #64748b;
-      --border: #e2e8f0;
+    :root, [data-theme="dark"] {
+      --bg: #050a14;
+      --bg-elev: rgba(15, 23, 42, 0.72);
+      --bg-card: rgba(15, 23, 42, 0.62);
+      --bg-card-solid: #0f172a;
+      --bg-nav: rgba(6, 11, 22, 0.82);
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --cyan: #22d3ee;
+      --blue: #3b82f6;
+      --indigo: #818cf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --grid-line: rgba(148, 163, 184, 0.055);
+      --glow-1: rgba(6, 182, 212, 0.22);
+      --glow-2: rgba(99, 102, 241, 0.2);
+      --spot: rgba(34, 211, 238, 0.14);
+      --tag-bg: rgba(30, 41, 59, 0.85);
+      --tag-text: #cbd5e1;
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --modal-bg: #0b1222;
+      --modal-panel: rgba(30, 41, 59, 0.55);
+      --term-bg: rgba(6, 11, 22, 0.85);
+    }
+
+    [data-theme="light"] {
       --bg: #f1f5f9;
-      --card: #ffffff;
+      --bg-elev: rgba(255, 255, 255, 0.88);
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-card-solid: #ffffff;
+      --bg-nav: rgba(255, 255, 255, 0.9);
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(2, 132, 199, 0.5);
+      --cyan: #0284c7;
+      --blue: #2563eb;
+      --indigo: #4f46e5;
+      --emerald: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --grid-line: rgba(15, 23, 42, 0.045);
+      --glow-1: rgba(14, 165, 233, 0.13);
+      --glow-2: rgba(99, 102, 241, 0.1);
+      --spot: rgba(2, 132, 199, 0.09);
+      --tag-bg: #f1f5f9;
+      --tag-text: #334155;
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --modal-bg: #ffffff;
+      --modal-panel: #f8fafc;
+      --term-bg: #0f172a;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
-      background: radial-gradient(circle at top right, #dbeafe 0%, #f1f5f9 44%, #f8fafc 100%);
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
       font-size: 15px;
       min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.28s ease, color 0.28s ease;
     }
 
-    /* ==================== HERO ==================== */
-    .hero {
-      background: linear-gradient(135deg, #062426 0%, #0f3d3e 48%, #1e3a8a 100%);
-      color: #ffffff;
-      padding: 46px 24px 38px;
-      position: relative;
-      overflow: hidden;
-      border-bottom: 5px solid #f59e0b;
+    .mono {
+      font-family: "JetBrains Mono", "Cascadia Code", "Consolas", "SFMono-Regular", monospace;
     }
-    .hero::before {
-      content: "";
-      position: absolute;
+
+    /* Ambient Cyber Grid & Glow Background */
+    .bg-layer {
+      position: fixed;
       inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
-      background-size: 36px 36px;
+      z-index: 0;
       pointer-events: none;
-    }
-    .hero-inner {
-      max-width: 1220px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .h-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px;
-      border-radius: 999px; font-size: 12px; font-weight: 700;
-      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); color: #ccfbf1;
-    }
-    .h-pill.gold { background: rgba(245,158,11,0.24); border-color: rgba(252,211,77,0.5); color: #fde68a; }
-
-    .hero h1 {
-      font-size: clamp(27px, 3.8vw, 44px);
-      font-weight: 900;
-      line-height: 1.2;
-      margin-bottom: 10px;
-      letter-spacing: 0.4px;
-    }
-    .hero-sub {
-      font-size: 16.5px;
-      color: #e0f2fe;
-      max-width: 820px;
-      margin-bottom: 22px;
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--glow-1) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, var(--glow-2) 0%, transparent 42%),
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
     }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      max-width: 880px;
-    }
-    @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    .kpi-box {
-      background: rgba(255,255,255,0.1);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 12px;
-      padding: 12px 15px;
-    }
-    .kpi-num { font-size: 24px; font-weight: 900; color: #fde68a; line-height: 1.1; }
-    .kpi-lbl { font-size: 12.2px; color: #ccfbf1; margin-top: 2px; font-weight: 600; }
+    .wrap { position: relative; z-index: 1; }
 
-    /* ==================== STICKY FILTER BAR ==================== */
-    .filter-bar {
+    /* ==================== TOP UTILITY BAR ==================== */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 80;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(10px);
+      z-index: 90;
+      background: var(--bg-nav);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
     }
-    .filter-inner {
-      max-width: 1220px;
+    .topbar-inner {
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 11px 24px;
+      padding: 10px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: linear-gradient(135deg, #06b6d4, #6366f1);
+      color: #ffffff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 900;
+      box-shadow: 0 0 18px rgba(6, 182, 212, 0.45);
+    }
+    .brand small { color: var(--muted); font-weight: 600; font-size: 11.5px; margin-left: 2px; }
+
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .prog-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--emerald);
+    }
+    .icon-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 9px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      font-size: 12.2px; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+      transition: all 0.16s ease;
+    }
+    .icon-btn:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-1px); }
+
+    /* ==================== HERO ==================== */
+    .hero {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 48px 24px 26px;
+    }
+
+    .term-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--term-bg);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 6px 15px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      box-shadow: 0 0 24px rgba(6, 182, 212, 0.18);
+    }
+    .cursor {
+      display: inline-block;
+      width: 7px; height: 14px;
+      background: #22d3ee;
+      animation: blink 1s steps(1) infinite;
+      vertical-align: middle;
+    }
+    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+
+    .hero h1 {
+      font-size: clamp(30px, 4.4vw, 52px);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+    }
+    .grad-text {
+      background: linear-gradient(95deg, #22d3ee 0%, #60a5fa 45%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    [data-theme="light"] .grad-text {
+      background: linear-gradient(95deg, #0284c7 0%, #2563eb 50%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 16.5px;
+      color: var(--text-soft);
+      max-width: 780px;
+      margin-bottom: 26px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 780px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-box {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .kpi-num { font-size: 26px; font-weight: 900; color: var(--cyan); line-height: 1.1; }
+    .kpi-lbl { font-size: 12.2px; color: var(--muted); margin-top: 3px; font-weight: 600; }
+
+    /* Horizontal Skill Roadmap */
+    .roadmap-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .roadmap-label {
+      font-size: 11.5px; font-weight: 800; color: var(--muted);
+      letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .roadmap-track {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
       gap: 10px;
     }
+    @media (max-width: 900px) { .roadmap-track { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .roadmap-track { grid-template-columns: 1fr; } }
+
+    .rm-node {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      font-family: inherit;
+      color: var(--text);
+    }
+    .rm-node:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.18);
+    }
+    .rm-step { font-size: 10.5px; font-weight: 800; color: var(--cyan); }
+    .rm-name { font-size: 13px; font-weight: 800; margin-top: 1px; }
+
+    /* ==================== FILTER & SEARCH ==================== */
+    .container { max-width: 1240px; margin: 0 auto; padding: 8px 24px 70px; }
+
+    .controls-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0 12px;
+      padding: 12px 16px;
+      background: var(--bg-elev);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
     .pill-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
     .f-btn {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
+      background: transparent;
+      border: 1px solid var(--border);
       color: var(--muted);
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-size: 12.6px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
     }
-    .f-btn:hover { background: var(--teal-50); color: var(--teal-900); border-color: var(--teal-600); }
-    .f-btn.active { background: var(--teal-900); color: #ffffff; border-color: var(--teal-900); }
+    .f-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .f-btn.active {
+      background: linear-gradient(135deg, #0891b2, #2563eb);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(8, 145, 178, 0.32);
+    }
 
+    .search-wrap { position: relative; display: flex; align-items: center; gap: 6px; }
     .search-box {
-      padding: 7px 14px;
+      padding: 7px 14px 7px 34px;
       border-radius: 999px;
-      border: 1.5px solid #cbd5e1;
+      border: 1px solid var(--border);
+      background: var(--bg-card-solid);
+      color: var(--text);
       font-size: 13px;
       font-family: inherit;
       outline: none;
-      min-width: 210px;
-      color: var(--navy);
+      width: 230px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .search-box:focus { border-color: var(--teal-600); box-shadow: 0 0 0 3px rgba(13,148,136,0.14); }
-
-    /* ==================== MAIN CONTAINER ==================== */
-    .container {
-      max-width: 1220px;
-      margin: 26px auto 60px;
-      padding: 0 24px;
-    }
+    .search-box:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16); }
+    .search-ico { position: absolute; left: 12px; font-size: 13px; pointer-events: none; opacity: 0.7; }
 
     .cat-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 18px; padding: 0 4px;
     }
     .cat-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--subtle);
-      padding: 5px 11px;
-      border-radius: 8px;
-      font-size: 12.8px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      padding: 5px 11px; border-radius: 8px; font-size: 12.6px; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: all 0.15s ease;
     }
-    .cat-btn:hover { color: var(--teal-900); background: #e2e8f0; }
-    .cat-btn.active { color: var(--blue); background: var(--blue-50); border-color: #bfdbfe; }
-    .count-hint { font-size: 13px; color: var(--subtle); font-weight: 700; }
+    .cat-btn:hover { color: var(--text); background: var(--tag-bg); }
+    .cat-btn.active { color: var(--cyan); background: rgba(34, 211, 238, 0.12); border-color: rgba(34, 211, 238, 0.3); }
+    .count-hint { font-size: 12.5px; color: var(--muted); font-weight: 700; }
 
-    /* ==================== LAB CARDS GRID ==================== */
+    /* ==================== SPOTLIGHT GLASS CARDS ==================== */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
-      margin-bottom: 40px;
+      margin-bottom: 42px;
     }
     @media (max-width: 1020px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 640px) { .cards-grid { grid-template-columns: 1fr; } }
 
     .lab-card {
-      background: var(--card);
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      box-shadow: var(--shadow-card);
       position: relative;
       overflow: hidden;
+      transition: transform 0.22s cubic-bezier(.22,.61,.36,1), border-color 0.22s ease, box-shadow 0.22s ease;
+      animation: cardIn 0.36s ease both;
     }
-    .lab-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
-      border-color: #0d9488;
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .lab-card::before {
+    .lab-card::after {
       content: "";
       position: absolute;
-      top: 0; left: 0; right: 0; height: 4px;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
     }
-    .lab-card.lv-green::before { background: linear-gradient(90deg, #10b981, #0d9488); }
-    .lab-card.lv-yellow::before { background: linear-gradient(90deg, #f59e0b, #ea580c); }
-    .lab-card.lv-red::before { background: linear-gradient(90deg, #ef4444, #be123c); }
-    .lab-card.lv-tool::before { background: linear-gradient(90deg, #2563eb, #7c3aed); }
+    .lab-card:hover::after { opacity: 1; }
+    .lab-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-strong);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.28);
+    }
+    .lab-card.is-done {
+      border-color: rgba(52, 211, 153, 0.45);
+    }
 
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .card-icon {
-      width: 44px; height: 44px; border-radius: 12px;
-      background: #f1f5f9; font-size: 23px;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 46px; height: 46px; border-radius: 13px;
+      background: var(--tag-bg); border: 1px solid var(--border);
+      font-size: 23px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-    .lv-badge {
-      font-size: 11.2px; font-weight: 800; padding: 2.5px 9px; border-radius: 999px; white-space: nowrap;
-    }
-    .b-green { background: var(--green-50); color: #065f46; border: 1px solid #6ee7b7; }
-    .b-yellow { background: var(--amber-50); color: #92400e; border: 1px solid #fcd34d; }
-    .b-red { background: var(--red-50); color: #991b1b; border: 1px solid #fca5a5; }
-    .b-tool { background: var(--violet-50); color: #5b21b6; border: 1px solid #c4b5fd; }
-    .ord-tag { font-size: 11px; font-weight: 800; color: var(--subtle); font-family: "Consolas", monospace; }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+    .lv-badge { font-size: 11px; font-weight: 800; padding: 2.5px 9px; border-radius: 999px; white-space: nowrap; }
+    .b-green { background: rgba(16, 185, 129, 0.14); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .b-yellow { background: rgba(245, 158, 11, 0.14); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.35); }
+    .b-red { background: rgba(244, 63, 94, 0.14); color: var(--rose); border: 1px solid rgba(251, 113, 133, 0.35); }
+    .b-tool { background: rgba(129, 140, 248, 0.16); color: var(--indigo); border: 1px solid rgba(129, 140, 248, 0.38); }
+    .ord-tag { font-size: 11px; font-weight: 700; color: var(--muted); }
 
-    .card-title { font-size: 16.5px; font-weight: 800; color: var(--navy); line-height: 1.35; }
-    .card-desc { font-size: 13.4px; color: var(--muted); line-height: 1.55; }
-    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .card-title { font-size: 16.5px; font-weight: 800; color: var(--text); line-height: 1.38; margin-top: 12px; }
+    .card-desc { font-size: 13.4px; color: var(--muted); line-height: 1.56; margin-top: 6px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 11px; }
     .skill-tag {
-      font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9;
-      padding: 2px 8px; border-radius: 6px;
+      font-size: 11px; font-weight: 600; color: var(--tag-text); background: var(--tag-bg);
+      border: 1px solid var(--border); padding: 2px 8px; border-radius: 6px;
     }
+
     .card-foot {
       display: flex; justify-content: space-between; align-items: center;
-      padding-top: 10px; border-top: 1px solid #f1f5f9;
-      font-size: 12.6px; font-weight: 800; color: var(--teal-700);
+      padding-top: 11px; border-top: 1px solid var(--border);
+      font-size: 12.6px; font-weight: 800; color: var(--cyan);
+    }
+    .done-toggle {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--tag-bg); border: 1px solid var(--border);
+      color: var(--muted); padding: 3px 9px; border-radius: 999px;
+      font-size: 11.2px; font-weight: 700; cursor: pointer; font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .done-toggle:hover { border-color: var(--emerald); color: var(--emerald); }
+    .done-toggle.checked {
+      background: rgba(16, 185, 129, 0.18); border-color: var(--emerald); color: var(--emerald);
     }
 
-    /* ==================== LIVE TOOLS SHOWCASE ==================== */
+    /* ==================== LIVE APPS BENTO ==================== */
     .live-section {
-      background: #ffffff;
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 26px 28px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      box-shadow: var(--shadow-card);
     }
-    .live-head { margin-bottom: 16px; }
-    .live-head h2 { font-size: 20px; font-weight: 800; color: var(--navy); }
-    .live-head p { font-size: 13.6px; color: var(--muted); }
+    .live-head { margin-bottom: 18px; }
+    .live-head h2 { font-size: 20px; font-weight: 900; color: var(--text); }
+    .live-head p { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
 
     .live-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
       gap: 14px;
     }
     .live-card {
       text-decoration: none;
       color: inherit;
-      background: linear-gradient(160deg, #f8fafc 0%, #f0fdfa 100%);
-      border: 1.5px solid #cbd5e1;
-      border-radius: 13px;
-      padding: 15px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 6px;
+      transition: all 0.18s ease;
     }
-    .live-card:hover { transform: translateY(-3px); border-color: #0d9488; }
+    .live-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+      box-shadow: 0 12px 24px rgba(6, 182, 212, 0.14);
+    }
     .live-card .lc-emoji { font-size: 24px; }
-    .live-card h4 { font-size: 14.5px; font-weight: 800; color: var(--navy); }
-    .live-card p { font-size: 12.4px; color: var(--muted); flex: 1; }
-    .live-card .lc-go { font-size: 12px; font-weight: 800; color: var(--blue); }
+    .live-card h4 { font-size: 14.6px; font-weight: 800; color: var(--text); }
+    .live-card p { font-size: 12.4px; color: var(--muted); flex: 1; line-height: 1.5; }
+    .live-card .lc-go { font-size: 12px; font-weight: 800; color: var(--cyan); }
 
     /* ==================== DETAIL MODAL ==================== */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: rgba(15, 23, 42, 0.68);
-      backdrop-filter: blur(5px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      overflow-y: auto;
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center;
+      padding: 18px; overflow-y: auto;
     }
     .modal-backdrop.open { display: flex; }
 
     .modal-box {
-      background: #ffffff;
-      border-radius: 18px;
-      max-width: 720px;
+      background: var(--modal-bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      max-width: 740px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      animation: popIn 0.2s ease;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      animation: popIn 0.22s cubic-bezier(.22,.61,.36,1);
     }
-    @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    @keyframes popIn { from { opacity: 0; transform: translateY(10px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
     .modal-hero {
-      background: linear-gradient(135deg, #072b2d 0%, #0f3d3e 60%, #1e3a8a 100%);
+      background: linear-gradient(135deg, #062426 0%, #0f3d3e 55%, #1e3a8a 100%);
       color: #ffffff;
       padding: 22px 26px;
       position: relative;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
     }
     .modal-close {
-      position: absolute;
-      top: 16px; right: 16px;
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.3);
-      color: #ffffff;
-      width: 34px; height: 34px;
-      border-radius: 999px;
-      font-size: 16px; font-weight: 800;
-      cursor: pointer;
+      position: absolute; top: 16px; right: 16px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+      color: #ffffff; width: 34px; height: 34px; border-radius: 999px;
+      font-size: 16px; font-weight: 800; cursor: pointer;
     }
-    .modal-close:hover { background: rgba(255,255,255,0.3); }
-    .modal-hero h2 { font-size: 21px; font-weight: 900; line-height: 1.3; margin-top: 8px; padding-right: 36px; }
+    .modal-close:hover { background: rgba(255,255,255,0.28); }
+    .modal-hero h2 { font-size: 21px; font-weight: 900; line-height: 1.32; margin-top: 10px; padding-right: 40px; }
 
-    .modal-body { padding: 22px 26px 26px; display: flex; flex-direction: column; gap: 16px; }
+    .modal-body { padding: 22px 26px 24px; display: flex; flex-direction: column; gap: 14px; }
     .m-block {
-      background: #f8fafc;
+      background: var(--modal-panel);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 16px;
+      border-radius: 13px;
+      padding: 14px 16px;
     }
-    .m-block h4 { font-size: 13px; font-weight: 800; color: var(--teal-700); margin-bottom: 5px; letter-spacing: 0.3px; }
-    .m-block p { font-size: 14px; color: var(--text); }
+    .m-block h4 { font-size: 12.8px; font-weight: 800; color: var(--cyan); margin-bottom: 6px; letter-spacing: 0.4px; }
+    .m-block p { font-size: 14px; color: var(--text-soft); }
 
-    .m-steps { list-style: none; display: flex; flex-direction: column; gap: 7px; padding: 0; }
-    .m-steps li {
-      display: flex; align-items: flex-start; gap: 9px; font-size: 13.8px; color: var(--text);
-    }
+    .m-steps { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .m-steps li { display: flex; align-items: flex-start; gap: 10px; font-size: 13.8px; color: var(--text-soft); }
     .m-num {
       flex-shrink: 0; width: 22px; height: 22px; border-radius: 6px;
-      background: var(--teal-900); color: #ffffff;
-      font-size: 11.5px; font-weight: 800;
+      background: linear-gradient(135deg, #06b6d4, #3b82f6); color: #ffffff;
+      font-size: 11px; font-weight: 800;
       display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
     }
 
-    .modal-actions {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-top: 6px;
-    }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-top: 4px; }
     .btn-notion {
-      flex: 1;
-      min-width: 240px;
+      flex: 1; min-width: 240px;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      background: linear-gradient(135deg, #0d9488, #2563eb);
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
       color: #ffffff; text-decoration: none;
       padding: 12px 20px; border-radius: 11px;
-      font-size: 14.5px; font-weight: 800;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+      font-size: 14.2px; font-weight: 800;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.3);
+      transition: filter 0.15s ease, transform 0.15s ease;
     }
-    .btn-notion:hover { filter: brightness(1.07); }
-    .btn-sec {
-      padding: 12px 18px; border-radius: 11px;
-      border: 1.5px solid #cbd5e1; background: #ffffff;
-      color: var(--muted); font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit;
+    .btn-notion:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .modal-nav {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding-top: 12px; border-top: 1px solid var(--border);
     }
+    .nav-step-btn {
+      background: var(--tag-bg); border: 1px solid var(--border); color: var(--text-soft);
+      padding: 7px 14px; border-radius: 9px; font-size: 12.6px; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: all 0.15s ease;
+    }
+    .nav-step-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .nav-hint { font-size: 11.5px; color: var(--muted); }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 300;
+      background: linear-gradient(135deg, #059669, #0d9488);
+      color: #ffffff; padding: 10px 18px; border-radius: 10px;
+      font-size: 13px; font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+      opacity: 0; transform: translateY(10px); pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
     footer {
       text-align: center;
       font-size: 13px;
-      color: var(--subtle);
-      padding: 18px 24px 42px;
+      color: var(--muted);
+      padding: 12px 24px 44px;
     }
-    footer a { color: var(--teal-700); text-decoration: none; font-weight: 700; }
+    footer a { color: var(--cyan); text-decoration: none; font-weight: 700; }
     footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
+  <div class="bg-layer"></div>
 
-<!-- ==================== HERO ==================== -->
-<header class="hero">
-  <div class="hero-inner">
-    <div class="pill-row">
-      <span class="h-pill">🇲🇾 亚罗士打新民独中 · 电脑资讯社</span>
-      <span class="h-pill gold">⚡ 2027 Tech Hub · Learn · Build · Ship</span>
-    </div>
-    <h1>2027 实作课程总览与互动门户</h1>
-    <p class="hero-sub">
-      这里是面向学生、老师与校方的<strong>课程橱窗与快速导览</strong>——点击任意卡片即可查看每堂课的成品目标、四步路线与所需工具，并一键直达 <strong>Notion 完整教案与提示词后台</strong>。
-    </p>
-    <div class="kpi-grid">
-      <div class="kpi-box"><div class="kpi-num">12 门</div><div class="kpi-lbl">动手实作课程（零基础→全栈）</div></div>
-      <div class="kpi-box"><div class="kpi-num">17 款</div><div class="kpi-lbl">Windows 轻量绿色神器百宝箱</div></div>
-      <div class="kpi-box"><div class="kpi-num">5 个</div><div class="kpi-lbl">已上线 2027 互动网页与教具</div></div>
-      <div class="kpi-box"><div class="kpi-num">0 门槛</div><div class="kpi-lbl">双轨设计 · 人人能做出真作品</div></div>
+  <div class="wrap">
+    <!-- ==================== TOPBAR ==================== -->
+    <nav class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#">
+          <span class="brand-dot mono">>_</span>
+          <span>SINMIN CS <span class="mono" style="color:var(--cyan);">2027</span> <small>电脑资讯社</small></span>
+        </a>
+        <div class="top-actions">
+          <span class="prog-chip mono" id="prog-chip">✓ 已掌握 0/12</span>
+          <button class="icon-btn" onclick="copySiteUrl()">↗ 复制网址</button>
+          <button class="icon-btn" id="theme-btn" onclick="toggleTheme()">☀️ 明亮教室</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ==================== HERO ==================== -->
+    <header class="hero">
+      <div class="term-badge mono">
+        <span>&gt; ./sinmin-cs-2027 --learn --build --ship</span><span class="cursor"></span>
+      </div>
+      <h1>
+        电脑资讯社 2027<br>
+        <span class="grad-text">实作课程总览与互动门户</span>
+      </h1>
+      <p class="hero-sub">
+        亚罗士打新民独中 2027 年度课程橱窗 —— 点击任意卡片解锁<strong>成品目标、四步通关路线与工具清单</strong>，一键直达 <strong>Notion 完整教案与提示词后台</strong>。
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-num mono">12</div><div class="kpi-lbl">动手实作课（零基础 → 全栈）</div></div>
+        <div class="kpi-box"><div class="kpi-num mono">17</div><div class="kpi-lbl">Windows 轻量绿色神器精选</div></div>
+        <div class="kpi-box"><div class="kpi-num mono">05</div><div class="kpi-lbl">已上线 2027 互动网页与教具</div></div>
+        <div class="kpi-box"><div class="kpi-num mono">∞</div><div class="kpi-lbl">双轨设计 · 人人能做出真作品</div></div>
+      </div>
+
+      <!-- Skill Progression Roadmap -->
+      <div class="roadmap-card">
+        <div class="roadmap-label mono"><span>⚡</span> 2027 社员技能成长路线图（点击阶段快速筛选）</div>
+        <div class="roadmap-track">
+          <button class="rm-node" onclick="quickCat('AI 应用')">
+            <div class="rm-step mono">STAGE 01</div>
+            <div class="rm-name">AI 沟通 · 安全 · 视觉</div>
+          </button>
+          <button class="rm-node" onclick="quickCat('系统与硬件')">
+            <div class="rm-step mono">STAGE 02</div>
+            <div class="rm-name">整机避坑 · CMD 命令</div>
+          </button>
+          <button class="rm-node" onclick="quickCat('网页与编程')">
+            <div class="rm-step mono">STAGE 03</div>
+            <div class="rm-name">Python 游戏 · Git 上线</div>
+          </button>
+          <button class="rm-node" onclick="quickCat('自动化')">
+            <div class="rm-step mono">STAGE 04</div>
+            <div class="rm-name">Form + Apps Script</div>
+          </button>
+          <button class="rm-node" onclick="quickLevel('red')">
+            <div class="rm-step mono">STAGE 05 · BOSS</div>
+            <div class="rm-name">社团全栈管理系统</div>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN ==================== -->
+    <main class="container">
+      <div class="controls-panel">
+        <div class="pill-group" id="level-filters">
+          <button class="f-btn active" onclick="setLevel('all', this)">全部 (13)</button>
+          <button class="f-btn" onclick="setLevel('green', this)">🟢 零基础入门 (7)</button>
+          <button class="f-btn" onclick="setLevel('yellow', this)">🟡 实战进阶 (4)</button>
+          <button class="f-btn" onclick="setLevel('red', this)">🔴 综合挑战 (1)</button>
+          <button class="f-btn" onclick="setLevel('tool', this)">🧰 软件清单 (1)</button>
+        </div>
+        <div class="search-wrap">
+          <span class="search-ico">🔎</span>
+          <input type="text" class="search-box" id="search-input" placeholder="搜索课程、工具或技能..." oninput="renderCards()" />
+        </div>
+      </div>
+
+      <div class="cat-strip">
+        <div class="pill-group" id="cat-filters">
+          <button class="cat-btn active" onclick="setCat('all', this)">全部主题</button>
+          <button class="cat-btn" onclick="setCat('AI 应用', this)">🤖 AI 应用</button>
+          <button class="cat-btn" onclick="setCat('网页与编程', this)">💻 网页与编程</button>
+          <button class="cat-btn" onclick="setCat('系统与硬件', this)">🖥️ 系统与硬件</button>
+          <button class="cat-btn" onclick="setCat('自动化', this)">⚙️ 自动化</button>
+        </div>
+        <div class="count-hint mono" id="result-count">SHOWING 13 / 13</div>
+      </div>
+
+      <section class="cards-grid" id="cards-grid"></section>
+
+      <!-- Live Tools Bento -->
+      <section class="live-section">
+        <div class="live-head">
+          <h2>🚀 2027 已上线互动网页与教具专区</h2>
+          <p>部署于 GitHub Pages · 零安装秒开 · 电脑室大屏与手机皆宜：</p>
+        </div>
+        <div class="live-grid">
+          <a class="live-card" href="https://felixyu9722.github.io/sinmin-digital-literacy-2027/" target="_blank" rel="noopener">
+            <div class="lc-emoji">🧭</div>
+            <h4>2027 数字素养必修课</h4>
+            <p>时间滑块、6 大翻转卡、4 款大马校园小游戏、自动寄 Gmail 副本及 PDF 证书。</p>
+            <div class="lc-go mono">OPEN APP ↗</div>
+          </a>
+          <a class="live-card" href="https://felixyu9722.github.io/malaysia-school-ai-handbook-2027/" target="_blank" rel="noopener">
+            <div class="lc-emoji">🇲🇾</div>
+            <h4>马来西亚中学 AI 完整手册</h4>
+            <p>依据 SPI KPM Bil. 2 Tahun 2026，师生双轨规范、提示词库、抗代写五法与家长指南。</p>
+            <div class="lc-go mono">OPEN HANDBOOK ↗</div>
+          </a>
+          <a class="live-card" href="https://felixyu9722.github.io/malaysia-school-ai-handbook-2027/poster.html" target="_blank" rel="noopener">
+            <div class="lc-emoji">🚦</div>
+            <h4>校园 AI 红绿灯 A4 海报</h4>
+            <p>单页高颜值教室/电脑室墙贴，红黄绿三色规范 + 思问辨改述五步法一键打印。</p>
+            <div class="lc-go mono">PRINT POSTER ↗</div>
+          </a>
+          <a class="live-card" href="https://felixyu9722.github.io/sinmin-cs-2027-icebreaker/" target="_blank" rel="noopener">
+            <div class="lc-emoji">🎉</div>
+            <h4>2027 迎新极客破冰大作战</h4>
+            <p>Ω / Δ 分队指引 + 传炸弹快答、极客盲盒、快捷键抢答、常识闯关与华丽烟火。</p>
+            <div class="lc-go mono">PLAY NOW ↗</div>
+          </a>
+          <a class="live-card" href="https://felixyu9722.github.io/sinmin-cs-2027-orbital-clock/" target="_blank" rel="noopener">
+            <div class="lc-emoji">🕒</div>
+            <h4>2027 多彩旋转星环时钟</h4>
+            <p>彩色同心圆日期时钟 + 一键切换高级数字时钟，专为 Notion 教学总站定制。</p>
+            <div class="lc-go mono">VIEW CLOCK ↗</div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <strong>亚罗士打新民独中 · 电脑资讯社 2027 实作课程门户</strong> ｜ 指导与整理：YU SIR<br>
+      <a class="mono" href="https://github.com/felixyu9722" target="_blank" rel="noopener">github.com/felixyu9722</a>
+      <span style="margin:0 8px; opacity:0.4;">|</span>
+      <a href="https://app.notion.com/p/2f3138c5b39880d38c56e7a773b47c62" target="_blank" rel="noopener">Notion 社团中枢 Tech Hub</a>
+    </footer>
+  </div>
+
+  <!-- ==================== DETAIL MODAL ==================== -->
+  <div class="modal-backdrop" id="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-hero">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div id="m-badges"></div>
+        <h2 id="m-title"></h2>
+      </div>
+      <div class="modal-body">
+        <div class="m-block">
+          <h4>🏆 学完你会做出什么成品？</h4>
+          <p id="m-outcome"></p>
+        </div>
+        <div class="m-block">
+          <h4>🛠️ 所需工具与环境</h4>
+          <p id="m-tools"></p>
+        </div>
+        <div class="m-block">
+          <h4>🗺️ 极简四步通关路线</h4>
+          <ol class="m-steps" id="m-steps"></ol>
+        </div>
+        <div class="tag-row" id="m-tags"></div>
+        <div class="modal-actions">
+          <a class="btn-notion" id="m-notion-link" href="#" target="_blank" rel="noopener">📘 打开 Notion 完整教案与提示词 ↗</a>
+          <button class="icon-btn" id="m-done-btn" style="padding:12px 16px; font-size:13.5px;" onclick="toggleCurrentDone()">○ 标记已掌握</button>
+        </div>
+        <div class="modal-nav">
+          <button class="nav-step-btn" onclick="stepModal(-1)">← 上一课</button>
+          <span class="nav-hint mono">⌨️ ← / → 切换 · Esc 关闭</span>
+          <button class="nav-step-btn" onclick="stepModal(1)">下一课 →</button>
+        </div>
+      </div>
     </div>
   </div>
-</header>
 
-<!-- ==================== STICKY FILTER BAR ==================== -->
-<nav class="filter-bar">
-  <div class="filter-inner">
-    <div class="pill-group" id="level-filters">
-      <button class="f-btn active" onclick="setLevel('all', this)">全部 (13)</button>
-      <button class="f-btn" onclick="setLevel('green', this)">🟢 零基础入门 (7)</button>
-      <button class="f-btn" onclick="setLevel('yellow', this)">🟡 实战进阶 (4)</button>
-      <button class="f-btn" onclick="setLevel('red', this)">🔴 综合挑战 (1)</button>
-      <button class="f-btn" onclick="setLevel('tool', this)">🧰 软件清单 (1)</button>
-    </div>
-    <input type="text" class="search-box" id="search-input" placeholder="🔎 搜索课程、工具或技能..." oninput="renderCards()" />
-  </div>
-</nav>
-
-<main class="container">
-  <div class="cat-strip">
-    <div class="pill-group" id="cat-filters">
-      <button class="cat-btn active" onclick="setCat('all', this)">全部主题</button>
-      <button class="cat-btn" onclick="setCat('AI 应用', this)">🤖 AI 应用</button>
-      <button class="cat-btn" onclick="setCat('网页与编程', this)">💻 网页与编程</button>
-      <button class="cat-btn" onclick="setCat('系统与硬件', this)">🖥️ 系统与硬件</button>
-      <button class="cat-btn" onclick="setCat('自动化', this)">⚙️ 自动化</button>
-    </div>
-    <div class="count-hint" id="result-count">显示 13 项课程与资源</div>
-  </div>
-
-  <!-- LAB CARDS -->
-  <section class="cards-grid" id="cards-grid"></section>
-
-  <!-- LIVE INTERACTIVE WEB APPS -->
-  <section class="live-section">
-    <div class="live-head">
-      <h2>🚀 2027 已上线互动网页与教具专区（GitHub Pages 全球直达）</h2>
-      <p>无需安装任何软件，电脑室大屏、学生手机或对外展示都能秒开使用：</p>
-    </div>
-    <div class="live-grid">
-      <a class="live-card" href="https://felixyu9722.github.io/sinmin-digital-literacy-2027/" target="_blank" rel="noopener">
-        <div class="lc-emoji">🧭</div>
-        <h4>2027 数字素养必修课</h4>
-        <p>含时间滑块、6 大翻转卡、4 款大马校园小游戏、自动寄 Gmail 副本及 PDF 证书。</p>
-        <div class="lc-go">立即进入课堂 ↗</div>
-      </a>
-      <a class="live-card" href="https://felixyu9722.github.io/malaysia-school-ai-handbook-2027/" target="_blank" rel="noopener">
-        <div class="lc-emoji">🇲🇾</div>
-        <h4>马来西亚中学 AI 完整手册</h4>
-        <p>依据 SPI KPM Bil. 2 Tahun 2026，师生双轨规范、提示词库、抗代写五法与家长指南。</p>
-        <div class="lc-go">打开线上手册 ↗</div>
-      </a>
-      <a class="live-card" href="https://felixyu9722.github.io/malaysia-school-ai-handbook-2027/poster.html" target="_blank" rel="noopener">
-        <div class="lc-emoji">🚦</div>
-        <h4>校园 AI 红绿灯 A4 海报</h4>
-        <p>单页高颜值教室/电脑室墙贴，红黄绿三色规范 + 思问辨改述五步法一键打印。</p>
-        <div class="lc-go">预览并打印 ↗</div>
-      </a>
-      <a class="live-card" href="https://felixyu9722.github.io/sinmin-cs-2027-icebreaker/" target="_blank" rel="noopener">
-        <div class="lc-emoji">🎉</div>
-        <h4>2027 迎新极客破冰大作战</h4>
-        <p>Ω / Δ 分队指引 + 传炸弹快答、极客盲盒、快捷键抢答、常识闯关与华丽烟火。</p>
-        <div class="lc-go">开启破冰游戏 ↗</div>
-      </a>
-      <a class="live-card" href="https://felixyu9722.github.io/sinmin-cs-2027-orbital-clock/" target="_blank" rel="noopener">
-        <div class="lc-emoji">🕒</div>
-        <h4>2027 多彩旋转星环时钟</h4>
-        <p>彩色同心圆日期时钟 + 一键切换高级数字时钟，专为 Notion 教学总站定制。</p>
-        <div class="lc-go">查看时钟挂件 ↗</div>
-      </a>
-    </div>
-  </section>
-</main>
-
-<!-- ==================== DETAIL MODAL ==================== -->
-<div class="modal-backdrop" id="modal-backdrop" onclick="if(event.target===this) closeModal()">
-  <div class="modal-box">
-    <div class="modal-hero">
-      <button class="modal-close" onclick="closeModal()">✕</button>
-      <div id="m-badges"></div>
-      <h2 id="m-title"></h2>
-    </div>
-    <div class="modal-body">
-      <div class="m-block">
-        <h4>🏆 学完你会做出什么成品？</h4>
-        <p id="m-outcome"></p>
-      </div>
-      <div class="m-block">
-        <h4>🛠️ 所需工具与环境</h4>
-        <p id="m-tools"></p>
-      </div>
-      <div class="m-block">
-        <h4>🗺️ 极简四步通关路线</h4>
-        <ol class="m-steps" id="m-steps"></ol>
-      </div>
-      <div class="tag-row" id="m-tags"></div>
-      <div class="modal-actions">
-        <a class="btn-notion" id="m-notion-link" href="#" target="_blank" rel="noopener">📘 打开 Notion 完整教案与提示词 ↗</a>
-        <button class="btn-sec" onclick="closeModal()">关闭预览</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<footer>
-  <strong>亚罗士打新民独中 · 电脑资讯社 2027 实作课程门户</strong> ｜ 指导与整理：YU SIR<br>
-  <a href="https://github.com/felixyu9722" target="_blank" rel="noopener">GitHub: github.com/felixyu9722</a>
-  <span style="margin:0 8px; color:#cbd5e1;">|</span>
-  <a href="https://app.notion.com/p/2f3138c5b39880d38c56e7a773b47c62" target="_blank" rel="noopener">Notion 社团中枢 Tech Hub</a>
-</footer>
+  <div class="toast" id="toast">✅ 已复制到剪贴板！</div>
 
 <script>
 const LABS = [
@@ -632,7 +868,7 @@ const LABS = [
     id: 8, order: '08', level: 'yellow', levelText: '🟡 实战进阶', cat: '网页与编程', icon: '🌐',
     title: '个人数码名片与升学作品集上线实战（Gemini + Git + GitHub Pages）',
     short: '设计高颜值个人主页，亲手用 Git 四步舞部署到全球互联网，生成专属永久网址与二维码。',
-    outcome: '1 个真正上线全球可访问的个人作品集网站（`https://用户名.github.io`）及专属二维码，升学履历直接可用！',
+    outcome: '1 个真正上线全球可访问的个人作品集网站（https://用户名.github.io）及专属二维码，升学履历直接可用！',
     tools: 'Google Gemini + Git + GitHub 免费账号（附 16 页中文 GitHub 速查卡）',
     steps: [
       '5 分钟理解「游戏本地存档 (Git) vs 云端橱窗 (GitHub)」并新建仓库。',
@@ -662,13 +898,13 @@ const LABS = [
     id: 10, order: '10', level: 'yellow', levelText: '🟡 实战进阶', cat: '系统与硬件', icon: '🛠️',
     title: 'AI 驱动系统实作：用 Gemini 打造 Windows 11 全能维护与装机工具箱',
     short: '零手写代码负担，通过 5 阶段 Gemini 迭代，亲手打造可双击运行的 GUI 系统维护与装机工具箱。',
-    outcome: '1 套带自定义美观界面的 Windows 11 一键维护与装机工具箱（`.ps1 + .bat`，含可选 `.exe` 打包）。',
+    outcome: '1 套带自定义美观界面的 Windows 11 一键维护与装机工具箱（.ps1 + .bat，含可选 .exe 打包）。',
     tools: 'Windows 11 + PowerShell + Google Gemini（无需深度编程基础）',
     steps: [
       '看懂核心维护功能清单与每个工具的真实作用，避免盲目运行脚本。',
       '按 5 个阶段循序渐进用 Gemini 提示词补齐系统清理、网络修复与装机模块。',
       '升级图形界面 UI/UX 配色与自主风格，让工具好看又好用。',
-      '生成双击启动文件并完成实机安全测试（附老师参考 `ps2exe` 打包说明）。'
+      '生成双击启动文件并完成实机安全测试（附老师参考 ps2exe 打包说明）。'
     ],
     tags: ['Windows 11', 'PowerShell GUI', '系统维护', 'AI 辅助开发'],
     url: 'https://app.notion.com/p/431138c5b39881b7a9dfc5c1294a7fc4'
@@ -696,7 +932,7 @@ const LABS = [
     tools: 'Google Sheets 云端数据库 + Apps Script + 手机自适应网页 + Gemini',
     steps: [
       '设计社团会员、出席日期与每月 RM 会费留档的数据表结构。',
-      '用 Gemini 打造带干部 PIN 码保护（如 `SINMIN2027`）的手机操作前台。',
+      '用 Gemini 打造带干部 PIN 码保护（如 SINMIN2027）的手机操作前台。',
       '编写 Apps Script 接口，打通网页勾选与云端表格实时双向读写。',
       '全班模拟联课现场实测点名、收会费统计与防误删校验。'
     ],
@@ -704,112 +940,206 @@ const LABS = [
     url: 'https://app.notion.com/p/431138c5b398817a8712e2df2656372c'
   },
   {
-    id: 13, order: '百科', level: 'tool', levelText: '🧰 软件清单', cat: '系统与硬件', icon: '📦',
+    id: 13, order: 'REF', level: 'tool', levelText: '🧰 软件清单', cat: '系统与硬件', icon: '📦',
     title: 'Windows 11 轻量绿色神器百宝箱（17 款免安装 / 零广告精选）',
     short: '纯工具百科收藏：精选 17 款类似 WizTree、Geek Uninstaller 的小巧免费神器，附官网与 winget 指令。',
     outcome: '一份受用终身的「干净电脑工具清单」，告别流氓弹窗全家桶软件。',
-    tools: 'Windows 11（含 `winget` 一键安全安装命令与官方下载直达链接）',
+    tools: 'Windows 11（含 winget 一键安全安装命令与官方下载直达链接）',
     steps: [
       '磁盘空间秒扫与彻底卸载：WizTree（首位推荐）、Geek Uninstaller 等。',
       '硬件验机、温度监控与启动 U 盘维护神器分类速查。',
       '日常效率、截图、文件秒搜与轻量压缩解包工具精选。',
-      '附官方安全来源与 `winget` 命令行安装指南，装机零广告。'
+      '附官方安全来源与 winget 命令行安装指南，装机零广告。'
     ],
     tags: ['工具百科', '免安装', '零广告', 'winget'],
     url: 'https://app.notion.com/p/435138c5b3988187853df5dc60958a87'
   }
 ];
 
-let curLevel = 'all';
-let curCat = 'all';
+let curLevel = 'all', curCat = 'all', currentFiltered = [...LABS], activeModalId = null;
+const DONE_KEY = 'sinmin_cs_2027_done_labs';
+let doneSet = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || '[]'));
+
+// Theme Persistence
+const THEME_KEY = 'sinmin_cs_2027_theme';
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('theme-btn').textContent = t === 'dark' ? '☀️ 明亮教室' : '🌙 极客暗黑';
+  localStorage.setItem(THEME_KEY, t);
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+}
+applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2000);
+}
+function copySiteUrl() {
+  navigator.clipboard.writeText(window.location.href).then(() => showToast('✅ 已复制本站网址，可直接发群！'));
+}
+
+function updateProgressChip() {
+  const doneLabsCount = LABS.filter(x => x.level !== 'tool' && doneSet.has(x.id)).length;
+  document.getElementById('prog-chip').textContent = `✓ 已掌握 ${doneLabsCount}/12`;
+}
+
+function toggleDone(id, e) {
+  if (e) e.stopPropagation();
+  if (doneSet.has(id)) doneSet.delete(id);
+  else doneSet.add(id);
+  localStorage.setItem(DONE_KEY, JSON.stringify([...doneSet]));
+  updateProgressChip();
+  renderCards();
+  if (activeModalId === id) syncModalDoneBtn(id);
+}
+function toggleCurrentDone() {
+  if (activeModalId != null) toggleDone(activeModalId);
+}
+function syncModalDoneBtn(id) {
+  const btn = document.getElementById('m-done-btn');
+  const isDone = doneSet.has(id);
+  btn.textContent = isDone ? '✓ 已掌握' : '○ 标记已掌握';
+  btn.style.color = isDone ? 'var(--emerald)' : '';
+  btn.style.borderColor = isDone ? 'var(--emerald)' : '';
+}
 
 function setLevel(lv, btn) {
   curLevel = lv;
   document.querySelectorAll('#level-filters .f-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+  if (btn) btn.classList.add('active');
   renderCards();
 }
-
 function setCat(cat, btn) {
   curCat = cat;
   document.querySelectorAll('#cat-filters .cat-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+  if (btn) btn.classList.add('active');
+  renderCards();
+}
+function quickCat(cat) {
+  curLevel = 'all';
+  document.querySelectorAll('#level-filters .f-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('#level-filters .f-btn').classList.add('active');
+  const match = [...document.querySelectorAll('#cat-filters .cat-btn')].find(b => b.textContent.includes(cat));
+  setCat(cat, match);
+  document.querySelector('.controls-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function quickLevel(lv) {
+  curCat = 'all';
+  document.querySelectorAll('#cat-filters .cat-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('#cat-filters .cat-btn').classList.add('active');
+  const map = { green: '零基础', yellow: '实战进阶', red: '综合挑战' };
+  const match = [...document.querySelectorAll('#level-filters .f-btn')].find(b => b.textContent.includes(map[lv]));
+  setLevel(lv, match);
+  document.querySelector('.controls-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function clearAllFilters() {
+  document.getElementById('search-input').value = '';
+  curLevel = 'all'; curCat = 'all';
+  document.querySelectorAll('#level-filters .f-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+  document.querySelectorAll('#cat-filters .cat-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
   renderCards();
 }
 
 function renderCards() {
   const kw = document.getElementById('search-input').value.trim().toLowerCase();
-  const filtered = LABS.filter(item => {
+  currentFiltered = LABS.filter(item => {
     const okLv = curLevel === 'all' || item.level === curLevel;
     const okCat = curCat === 'all' || item.cat === curCat;
     const hay = (item.title + item.short + item.outcome + item.tags.join(' ') + item.cat).toLowerCase();
-    const okKw = !kw || hay.includes(kw);
-    return okLv && okCat && okKw;
+    return okLv && okCat && (!kw || hay.includes(kw));
   });
 
-  document.getElementById('result-count').textContent = `显示 ${filtered.length} 项课程与资源`;
-
+  document.getElementById('result-count').textContent = `SHOWING ${currentFiltered.length} / ${LABS.length}`;
   const badgeCls = { green: 'b-green', yellow: 'b-yellow', red: 'b-red', tool: 'b-tool' };
   const grid = document.getElementById('cards-grid');
 
-  if (!filtered.length) {
-    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:48px 20px; color:#64748b; background:#fff; border-radius:16px; border:1px dashed #cbd5e1;">没有找到匹配的实作课程，试试换个关键词或清空筛选吧！</div>`;
+  if (!currentFiltered.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:52px 20px; color:var(--muted); background:var(--bg-card); border-radius:16px; border:1px dashed var(--border);">
+      没有找到匹配的实作课程 <br><button class="icon-btn" style="margin-top:12px;" onclick="clearAllFilters()">↻ 清空筛选条件</button>
+    </div>`;
     return;
   }
 
-  grid.innerHTML = filtered.map(item => `
-    <article class="lab-card lv-${item.level}" onclick="openModal(${item.id})">
-      <div>
-        <div class="card-top">
-          <div class="card-icon">${item.icon}</div>
-          <div class="badge-stack">
-            <span class="lv-badge ${badgeCls[item.level]}">${item.levelText}</span>
-            <span class="ord-tag">LAB ${item.order} · ${item.cat}</span>
+  grid.innerHTML = currentFiltered.map((item, idx) => {
+    const isDone = doneSet.has(item.id);
+    return `
+      <article class="lab-card ${isDone ? 'is-done' : ''}" style="animation-delay:${Math.min(idx * 35, 280)}ms"
+               onmousemove="const r=this.getBoundingClientRect(); this.style.setProperty('--mx',(event.clientX-r.left)+'px'); this.style.setProperty('--my',(event.clientY-r.top)+'px');"
+               onclick="openModal(${item.id})">
+        <div>
+          <div class="card-top">
+            <div class="card-icon">${item.icon}</div>
+            <div class="badge-stack">
+              <span class="lv-badge ${badgeCls[item.level]}">${item.levelText}</span>
+              <span class="ord-tag mono">LAB_${item.order} · ${item.cat}</span>
+            </div>
+          </div>
+          <h3 class="card-title">${item.title}</h3>
+          <p class="card-desc">${item.short}</p>
+        </div>
+        <div>
+          <div class="tag-row">
+            ${item.tags.map(t => `<span class="skill-tag mono">${t}</span>`).join('')}
+          </div>
+          <div class="card-foot">
+            <span>查看解析与路线 →</span>
+            ${item.level !== 'tool' ? `<button class="done-toggle ${isDone ? 'checked' : ''}" onclick="toggleDone(${item.id}, event)">${isDone ? '✓ 已掌握' : '○ 打卡'}</button>` : `<span class="mono" style="font-size:11px; color:var(--muted);">TOOLKIT</span>`}
           </div>
         </div>
-        <h3 class="card-title" style="margin-top:12px;">${item.title}</h3>
-        <p class="card-desc" style="margin-top:6px;">${item.short}</p>
-      </div>
-      <div>
-        <div class="tag-row" style="margin-bottom:10px;">
-          ${item.tags.map(t => `<span class="skill-tag">${t}</span>`).join('')}
-        </div>
-        <div class="card-foot">
-          <span>查看解析与四步路线</span>
-          <span>详情 →</span>
-        </div>
-      </div>
-    </article>
-  `).join('');
+      </article>
+    `;
+  }).join('');
 }
 
 function openModal(id) {
   const item = LABS.find(x => x.id === id);
   if (!item) return;
+  activeModalId = id;
   const badgeCls = { green: 'b-green', yellow: 'b-yellow', red: 'b-red', tool: 'b-tool' };
   document.getElementById('m-badges').innerHTML = `
     <span class="lv-badge ${badgeCls[item.level]}">${item.levelText}</span>
-    <span class="h-pill" style="margin-left:6px; font-size:11px;">${item.cat}</span>
+    <span class="lv-badge mono" style="margin-left:6px; background:rgba(255,255,255,0.14); color:#e2e8f0; border:1px solid rgba(255,255,255,0.28);">LAB_${item.order} · ${item.cat}</span>
   `;
   document.getElementById('m-title').textContent = `${item.icon} ${item.title}`;
   document.getElementById('m-outcome').textContent = item.outcome;
   document.getElementById('m-tools').textContent = item.tools;
-  document.getElementById('m-steps').innerHTML = item.steps.map((s, i) => `
-    <li><span class="m-num">${i + 1}</span><span>${s}</span></li>
-  `).join('');
-  document.getElementById('m-tags').innerHTML = item.tags.map(t => `<span class="skill-tag"># ${t}</span>`).join('');
+  document.getElementById('m-steps').innerHTML = item.steps.map((s, i) => `<li><span class="m-num mono">${i + 1}</span><span>${s}</span></li>`).join('');
+  document.getElementById('m-tags').innerHTML = item.tags.map(t => `<span class="skill-tag mono">#${t}</span>`).join('');
   document.getElementById('m-notion-link').href = item.url;
+  const doneBtn = document.getElementById('m-done-btn');
+  doneBtn.style.display = item.level === 'tool' ? 'none' : 'inline-flex';
+  syncModalDoneBtn(id);
   document.getElementById('modal-backdrop').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
 
+function stepModal(dir) {
+  const list = currentFiltered.length ? currentFiltered : LABS;
+  const idx = list.findIndex(x => x.id === activeModalId);
+  if (idx === -1) return;
+  const next = list[(idx + dir + list.length) % list.length];
+  openModal(next.id);
+}
+
 function closeModal() {
+  activeModalId = null;
   document.getElementById('modal-backdrop').classList.remove('open');
   document.body.style.overflow = '';
 }
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+document.addEventListener('keydown', e => {
+  if (activeModalId == null) return;
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'ArrowRight') stepModal(1);
+  if (e.key === 'ArrowLeft') stepModal(-1);
+});
 
+updateProgressChip();
 renderCards();
 </script>
 </body>
