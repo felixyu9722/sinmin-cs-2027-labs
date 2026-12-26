@@ -608,9 +608,9 @@
       </p>
 
       <div class="kpi-grid">
-        <div class="kpi-box"><div class="kpi-num mono">12</div><div class="kpi-lbl">动手实作课（零基础 → 全栈）</div></div>
+        <div class="kpi-box"><div class="kpi-num mono">13</div><div class="kpi-lbl">动手实作课（零基础 → 全栈）</div></div>
         <div class="kpi-box"><div class="kpi-num mono">17</div><div class="kpi-lbl">Windows 轻量绿色神器精选</div></div>
-        <div class="kpi-box"><div class="kpi-num mono">05</div><div class="kpi-lbl">已上线 2027 互动网页与教具</div></div>
+        <div class="kpi-box"><div class="kpi-num mono">06</div><div class="kpi-lbl">已上线 2027 互动网页与教具</div></div>
         <div class="kpi-box"><div class="kpi-num mono">∞</div><div class="kpi-lbl">双轨设计 · 人人能做出真作品</div></div>
       </div>
 
@@ -646,8 +646,8 @@
     <main class="container">
       <div class="controls-panel">
         <div class="pill-group" id="level-filters">
-          <button class="f-btn active" onclick="setLevel('all', this)">全部 (13)</button>
-          <button class="f-btn" onclick="setLevel('green', this)">🟢 零基础入门 (7)</button>
+          <button class="f-btn active" onclick="setLevel('all', this)">全部 (14)</button>
+          <button class="f-btn" onclick="setLevel('green', this)">🟢 零基础入门 (8)</button>
           <button class="f-btn" onclick="setLevel('yellow', this)">🟡 实战进阶 (4)</button>
           <button class="f-btn" onclick="setLevel('red', this)">🔴 综合挑战 (1)</button>
           <button class="f-btn" onclick="setLevel('tool', this)">🧰 软件清单 (1)</button>
@@ -666,7 +666,7 @@
           <button class="cat-btn" onclick="setCat('系统与硬件', this)">🖥️ 系统与硬件</button>
           <button class="cat-btn" onclick="setCat('自动化', this)">⚙️ 自动化</button>
         </div>
-        <div class="count-hint mono" id="result-count">SHOWING 13 / 13</div>
+        <div class="count-hint mono" id="result-count">SHOWING 14 / 14</div>
       </div>
 
       <section class="cards-grid" id="cards-grid"></section>
@@ -678,6 +678,12 @@
           <p>部署于 GitHub Pages · 零安装秒开 · 电脑室大屏与手机皆宜：</p>
         </div>
         <div class="live-grid">
+          <a class="live-card" href="https://felixyu9722.github.io/sinmin-360-studio-2027/" target="_blank" rel="noopener">
+            <div class="lc-emoji">🌀</div>
+            <h4>360° 创意展台生成器</h4>
+            <p>零 3D 建模！支持 AI 网格图切帧、多图实拍与 MP4 环绕视频拖拽，一键导出单文件 HTML 交作业。</p>
+            <div class="lc-go mono">OPEN APP ↗</div>
+          </a>
           <a class="live-card" href="https://felixyu9722.github.io/sinmin-digital-literacy-2027/" target="_blank" rel="noopener">
             <div class="lc-emoji">🧭</div>
             <h4>2027 数字素养必修课</h4>
@@ -803,6 +809,21 @@ const LABS = [
     ],
     tags: ['AI 生图', 'Canva', '视觉排版', '双轨课程'],
     url: 'https://app.notion.com/p/431138c5b398813a8041c168661ca5f5'
+  },
+  {
+    id: 14, order: '03B', level: 'green', levelText: '🟢 零基础入门', cat: 'AI 应用', icon: '🌀',
+    title: '零 3D 建模！打造 360° 互动潮玩 / 吉祥物展台',
+    short: '用 Gemini 网格图切帧、手机实拍或 AI 环绕视频，一键做出丝滑拖拽 360° 展台并导出单文件 HTML。',
+    outcome: '1 份可离线双击打开、鼠标自由 360° 旋转与缩放的《个人原创潮玩 / 吉祥物互动展台》HTML 作品。',
+    tools: '全浏览器零安装：ORBIT 360° 展台生成器 + Google Gemini（进阶可选 Kling / Flow）',
+    steps: [
+      '打开 360° 创意展台生成器，先试玩内置「首席监工奶牛猫手办」理解 2D 序列帧原理。',
+      '基础轨：用 Gemini 生成 3×3 环绕设定图自动切帧，或用手机绕桌上乐高/手办拍 12 张照。',
+      '进阶轨：用 AI 图生视频生成 5 秒 360° 环绕 MP4，拖入展台体验无级丝滑拖拽。',
+      '填好作品名称与班级署名，一键「导出单文件 HTML」离线保存并提交给老师！'
+    ],
+    tags: ['360° 展台', 'AI 网格图', '零 3D 建模', '单文件 HTML'],
+    url: 'https://app.notion.com/p/442138c5b3988148b032c2d543c16cca'
   },
   {
     id: 4, order: '04', level: 'green', levelText: '🟢 零基础入门', cat: '系统与硬件', icon: '🖥️',
