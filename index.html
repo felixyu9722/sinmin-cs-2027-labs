@@ -608,9 +608,9 @@
       </p>
 
       <div class="kpi-grid">
-        <div class="kpi-box"><div class="kpi-num mono">13</div><div class="kpi-lbl">动手实作课（零基础 → 全栈）</div></div>
+        <div class="kpi-box"><div class="kpi-num mono">14</div><div class="kpi-lbl">动手实作课（零基础 → 全栈）</div></div>
         <div class="kpi-box"><div class="kpi-num mono">17</div><div class="kpi-lbl">Windows 轻量绿色神器精选</div></div>
-        <div class="kpi-box"><div class="kpi-num mono">06</div><div class="kpi-lbl">已上线 2027 互动网页与教具</div></div>
+        <div class="kpi-box"><div class="kpi-num mono">07</div><div class="kpi-lbl">已上线 2027 互动网页与教具</div></div>
         <div class="kpi-box"><div class="kpi-num mono">∞</div><div class="kpi-lbl">双轨设计 · 人人能做出真作品</div></div>
       </div>
 
@@ -646,8 +646,8 @@
     <main class="container">
       <div class="controls-panel">
         <div class="pill-group" id="level-filters">
-          <button class="f-btn active" onclick="setLevel('all', this)">全部 (14)</button>
-          <button class="f-btn" onclick="setLevel('green', this)">🟢 零基础入门 (8)</button>
+          <button class="f-btn active" onclick="setLevel('all', this)">全部 (15)</button>
+          <button class="f-btn" onclick="setLevel('green', this)">🟢 零基础入门 (9)</button>
           <button class="f-btn" onclick="setLevel('yellow', this)">🟡 实战进阶 (4)</button>
           <button class="f-btn" onclick="setLevel('red', this)">🔴 综合挑战 (1)</button>
           <button class="f-btn" onclick="setLevel('tool', this)">🧰 软件清单 (1)</button>
@@ -666,7 +666,7 @@
           <button class="cat-btn" onclick="setCat('系统与硬件', this)">🖥️ 系统与硬件</button>
           <button class="cat-btn" onclick="setCat('自动化', this)">⚙️ 自动化</button>
         </div>
-        <div class="count-hint mono" id="result-count">SHOWING 14 / 14</div>
+        <div class="count-hint mono" id="result-count">SHOWING 15 / 15</div>
       </div>
 
       <section class="cards-grid" id="cards-grid"></section>
@@ -678,6 +678,12 @@
           <p>部署于 GitHub Pages · 零安装秒开 · 电脑室大屏与手机皆宜：</p>
         </div>
         <div class="live-grid">
+          <a class="live-card" href="https://felixyu9722.github.io/sinmin-cs-2027-3d-badge/" target="_blank" rel="noopener">
+            <div class="lc-emoji">🪙</div>
+            <h4>3D 双面立体旋转社徽</h4>
+            <p>黑橙赛博 ⇄ 白蓝科技双面立体金属勋章，带双色联动光晕、悬停倾斜与点击火花加速特效。</p>
+            <div class="lc-go mono">OPEN APP ↗</div>
+          </a>
           <a class="live-card" href="https://felixyu9722.github.io/sinmin-360-studio-2027/" target="_blank" rel="noopener">
             <div class="lc-emoji">🌀</div>
             <h4>360° 创意展台生成器</h4>
@@ -824,6 +830,21 @@ const LABS = [
     ],
     tags: ['360° 展台', 'AI 网格图', '零 3D 建模', '单文件 HTML'],
     url: 'https://app.notion.com/p/442138c5b3988148b032c2d543c16cca'
+  },
+  {
+    id: 15, order: '03C', level: 'green', levelText: '🟢 零基础入门', cat: '网页与编程', icon: '🪙',
+    title: '3D 双面立体旋转个人徽章 / 名牌制作实战',
+    short: '设计暗黑＋纯白双面专属名字徽章，用 Vibe Coding 写出带金属厚度与火花特效的 3D 旋转网页并嵌入 Notion！',
+    outcome: '1 枚印着自己中文名字或专属 Logo 的 3D 双面金属旋转徽章网页（上线 GitHub Pages 并可 `/embed` 嵌入 Notion）。',
+    tools: '全浏览器零安装：Google Gemini + Canva 免费版 + GitHub Pages',
+    steps: [
+      '用 Gemini 生成暗黑＋纯白同构图底徽，并在 Canva 加上酷炫中文/英文字体防乱码。',
+      '30 秒秒懂 CSS 3D 核心：perspective 景深、rotateY 翻转与多层金属厚度切片。',
+      '套用 Vibe Coding 提示词生成带双色光晕、悬停倾斜与点击加速火花特效的网页。',
+      '上传至个人 GitHub Pages 永久上线，用 /embed 嵌进自己的 Notion 主页展示！'
+    ],
+    tags: ['CSS 3D', 'Vibe Coding', '个人徽章', 'Notion 嵌入'],
+    url: 'https://app.notion.com/p/442138c5b398819a8630ef91213e9ac4'
   },
   {
     id: 4, order: '04', level: 'green', levelText: '🟢 零基础入门', cat: '系统与硬件', icon: '🖥️',
